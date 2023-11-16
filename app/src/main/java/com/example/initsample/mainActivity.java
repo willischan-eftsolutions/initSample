@@ -26,17 +26,27 @@ public class mainActivity extends AppCompatActivity {
 
         IOnTransCompleteListener initCompleteListener = new IOnTransCompleteListener() {
             @Override
-            public void onComplete(String s) {
-                Log.e("MAIN", "Init Complete Listener:" + s);
-                Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
+            public void onComplete(final String s) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "Init Complete Listener:" + s);
+                        Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
+                    }
+                });
             }
         };
 
         IOnTransCompleteListener saleCompleteListener = new IOnTransCompleteListener() {
             @Override
             public void onComplete(String s) {
-                Log.e("MAIN", "Sale Complete Listener:" + s);
-                Toast.makeText(getApplicationContext(),"Sale Completed",Toast.LENGTH_LONG).show();
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "Sale Complete Listener:" + s);
+                        Toast.makeText(getApplicationContext(),"Sale Completed",Toast.LENGTH_LONG).show();
+                    }
+                });
             }
         };
 
@@ -56,7 +66,7 @@ public class mainActivity extends AppCompatActivity {
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
-                AppToAppClientHelper.getInstance().doTrans(view.getContext(),null,initCompleteListener);
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(),packRequestMessage(msg),initCompleteListener);
             }
         });
 
