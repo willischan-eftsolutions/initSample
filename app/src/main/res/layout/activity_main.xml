@@ -10,7 +10,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-    <Button
+        <Button
         android:id="@+id/saleButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -18,12 +18,29 @@
         tools:layout_editor_absoluteX="161dp"
         tools:layout_editor_absoluteY="153dp" />
 
-    <Button
+        <Button
         android:id="@+id/initButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Init"
         tools:layout_editor_absoluteX="160dp"
         tools:layout_editor_absoluteY="86dp" />
+
+        <Button
+            android:id="@+id/settleButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settle"
+            tools:layout_editor_absoluteX="160dp"
+            tools:layout_editor_absoluteY="86dp" />
+
+        <Button
+            android:id="@+id/enquiryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enquiry"
+            tools:layout_editor_absoluteX="160dp"
+            tools:layout_editor_absoluteY="86dp" />
+
     </LinearLayout>
 </RelativeLayout>

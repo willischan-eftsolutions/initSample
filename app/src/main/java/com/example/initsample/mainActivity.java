@@ -10,6 +10,8 @@ import android.widget.Toast;
 
 import com.eftsolutions.apptoappclient.IOnTransCompleteListener;
 import com.eftsolutions.apptoappclient.helper.AppToAppClientHelper;
+import com.eftsolutions.internalapptoappclient.IOnTerminalInitCompleteListener;
+import com.eftsolutions.internalapptoappclient.helper.InternalAppToAppClientHelper;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -23,19 +25,8 @@ public class mainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         Button init = (Button) findViewById(R.id.initButton);
         Button sale = (Button) findViewById(R.id.saleButton);
-
-        IOnTransCompleteListener initCompleteListener = new IOnTransCompleteListener() {
-            @Override
-            public void onComplete(final String s) {
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        Log.e("MAIN", "Init Complete Listener:" + s);
-                        Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
-                    }
-                });
-            }
-        };
+        Button settle = (Button) findViewById(R.id.settleButton);
+        Button enquiry = (Button) findViewById(R.id.enquiryButton);
 
         IOnTransCompleteListener saleCompleteListener = new IOnTransCompleteListener() {
             @Override
@@ -50,7 +41,66 @@ public class mainActivity extends AppCompatActivity {
             }
         };
 
+        IOnTransCompleteListener settleCompleteListener = new IOnTransCompleteListener() {
+            @Override
+            public void onComplete(String s) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "Settlement Complete Listener:" + s);
+                        Toast.makeText(getApplicationContext(),"Settlement Completed",Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        };
 
+        IOnTransCompleteListener enquiryCompleteListener = new IOnTransCompleteListener() {
+            @Override
+            public void onComplete(String s) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "Enquiry Complete Listener:" + s);
+                        Toast.makeText(getApplicationContext(),"Enquiry Completed",Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        };
+
+        IOnTerminalInitCompleteListener initCompleteListener = new IOnTerminalInitCompleteListener() {
+            @Override
+            public void onComplete(String s) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "Init Complete Listener:" + s);
+                        Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        };
+
+// internal app2app init
+        init.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
+
+                JSONObject msg = new JSONObject();
+                try {
+                    String timestamp = String.valueOf(System.currentTimeMillis());
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","INIT");
+                    msg.put("TOTIME", 30);
+                    msg.put("KIOSKMODE","N");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+                InternalAppToAppClientHelper.getInstance().initProfile(view.getContext(), packRequestMessage(msg),initCompleteListener);
+            }
+        });
+
+/* normal init
         init.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -69,6 +119,8 @@ public class mainActivity extends AppCompatActivity {
                 AppToAppClientHelper.getInstance().doTrans(view.getContext(),packRequestMessage(msg),initCompleteListener);
             }
         });
+
+ */
 
         sale.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -89,6 +141,41 @@ public class mainActivity extends AppCompatActivity {
             }
         });
 
+        settle.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+                    String timestamp = String.valueOf(System.currentTimeMillis());
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","SETTLE");
+                    msg.put("ACQNAME", "ALL");
+                    msg.put("TYPE","OCTOPUS");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), settleCompleteListener);
+            }
+        });
+
+        enquiry.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+                    String timestamp = String.valueOf(System.currentTimeMillis());
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","ENQUIRY");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), enquiryCompleteListener);
+            }
+        });
     }
 
     public String packRequestMessage(JSONObject requestMessage){

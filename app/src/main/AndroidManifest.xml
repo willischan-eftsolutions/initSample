@@ -22,5 +22,7 @@
         </activity>
 
     </application>
-
+    <queries>
+        <package android:name="com.eftsolutions.kioskservice" />
+    </queries>
 </manifest>
