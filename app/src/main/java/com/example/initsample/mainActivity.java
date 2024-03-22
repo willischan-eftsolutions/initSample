@@ -1,12 +1,18 @@
 package com.example.initsample;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
+import android.content.Context;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.os.Environment;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import com.eftsolutions.apptoappclient.IOnTransCompleteListener;
@@ -17,19 +23,28 @@ import com.eftsolutions.internalapptoappclient.helper.InternalAppToAppClientHelp
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.security.Timestamp;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.OutputStream;
+import java.util.Properties;
 
 public class mainActivity extends AppCompatActivity {
+    public static final String TAG = "Init Sample";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setRequestedOrientation (ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(R.layout.activity_main);
+
         Button initInternalA2A = (Button) findViewById(R.id.initInternalA2AButton);
         Button init = (Button) findViewById(R.id.initButton);
         Button sale = (Button) findViewById(R.id.saleButton);
         Button settle = (Button) findViewById(R.id.settleButton);
         Button enquiry = (Button) findViewById(R.id.enquiryButton);
+        Button propUpdate = (Button) findViewById(R.id.update_prop_Button);
+        String path = Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "CAPA" + File.separator + "eftsolutions.properties" ;
 
         IOnTransCompleteListener saleCompleteListener = new IOnTransCompleteListener() {
             @Override
@@ -206,6 +221,131 @@ public class mainActivity extends AppCompatActivity {
                 AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), enquiryCompleteListener);
             }
         });
+
+        propUpdate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                checkPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE,101);
+
+                File file1 = new File(path);
+
+                EditText text = (EditText)findViewById(R.id.Spiral_Cid_input);
+                String spiralClientid = text.getText().toString();
+                if (!spiralClientid.isEmpty()) {
+                    if (spiralClientid.length() != 5)
+                        Toast.makeText(getApplicationContext(), "The length of ID must be 5", Toast.LENGTH_LONG).show();
+                    else
+                        updatePropFile(path, spiralClientid);
+                } else {
+                    Toast.makeText(getApplicationContext(), "Text Field Empty", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+        Properties props = new Properties();
+        try (FileInputStream in = new FileInputStream(path)) {
+            props.load(in);
+        } catch (Exception e) {
+            Log.e(TAG, "Exception: " + e);
+        }
+        setTitle("Init Sample (Client ID: " + props.getProperty("SpiralClientid") + ")");
+    }
+
+    public void checkPermission(String permission, int requestCode)
+    {
+        // Checking if permission is not granted
+        if (ContextCompat.checkSelfPermission(mainActivity.this, permission) == PackageManager.PERMISSION_DENIED) {
+            ActivityCompat.requestPermissions(mainActivity.this, new String[] { permission }, requestCode);
+        }
+        else {
+//            Toast.makeText(mainActivity.this, "Permission already granted", Toast.LENGTH_SHORT).show();
+            Log.e(TAG, "Permission already granted");
+        }
+    }
+
+    private void updatePropFile (String path, String newClientid) {
+        if (checkFileIsExists(new File(path))) {
+            Properties props = new Properties();
+            try (FileInputStream in = new FileInputStream(path)) {
+                props.load(in);
+            } catch (Exception e) {
+                Log.e(TAG, "Exception: " + e);
+            }
+            try (OutputStream output = new FileOutputStream(path)) {
+                String propsSpiralClientid = props.getProperty("SpiralClientid");
+                String propsSpiralApiKey = props.getProperty("SpiralApiKey");
+                String propsSftpOctDirectory = props.getProperty("SftpOctDirectory");
+
+                // Update .properties
+                props.setProperty("SpiralClientid", replaceLastFive(propsSpiralClientid, newClientid));
+                props.setProperty("SpiralApiKey", replaceLastFive(propsSpiralApiKey, newClientid));
+                props.setProperty("SftpOctDirectory", replaceLastFive(propsSftpOctDirectory, newClientid));
+                props.store(output, null);
+                setTitle("Init Sample (Client ID: " + props.getProperty("SpiralClientid") + ")");
+
+                // Make result toast
+                String resultString = String.format("SpiralClientid: %s \nSpiralApiKey: %s \nSftpOctDirectory: %s", props.getProperty("SpiralClientid"), props.getProperty("SpiralApiKey"), props.getProperty("SftpOctDirectory"));
+                Toast.makeText(getApplicationContext(), "Success!!\n\n" + resultString, Toast.LENGTH_LONG).show();
+
+                // Clear all file in the directory
+                File upload = new File(Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "com.ocl.arwl" + File.separator + "upload");
+                File download = new File(Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "com.ocl.arwl" + File.separator + "download");
+                deleteRecursive(upload);
+                deleteRecursive(download);
+                upload.mkdirs();
+                download.mkdirs();
+            } catch (Exception e) {
+                Log.e(TAG, "Exception: " + e);
+            }
+        } else {
+
+        }
+    }
+
+    public void deleteRecursive(File fileOrDirectory) {
+        if (fileOrDirectory.isDirectory())
+            for (File child : fileOrDirectory.listFiles())
+                deleteRecursive(child);
+
+        fileOrDirectory.delete();
+    }
+
+    public static String replaceLastFive(String s, String r) {
+        int length = s.length();
+        //Check whether or not the string contains at least four characters; if not, this method is useless
+        if (length < 5) {
+            Log.e(TAG, "Error string not long enough");
+            return s;
+        }
+        return s.substring(0, length - 5) + r;
+    }
+
+    private boolean checkFileIsExists(File file) {
+        if(file.exists()){
+            Log.e(TAG, "File exists");
+            return true;
+        }
+        else{
+            Log.e(TAG, "File not exists");
+            return false;
+        }
+    }
+
+    public void generateNoteOnSD(Context context, String sFileName, String sBody) {
+        try {
+            File root = new File(Environment.getExternalStorageDirectory(), "fuck");
+            if (!root.exists()) {
+                root.mkdirs();
+            }
+            File gpxfile = new File(root, sFileName + ".properties");
+            FileWriter writer = new FileWriter(gpxfile);
+            writer.append(sBody);
+            writer.flush();
+            writer.close();
+            Toast.makeText(context, "Saved", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Log.e(TAG, "" + e);
+        }
     }
 
     public String packRequestMessage(JSONObject requestMessage){

@@ -50,5 +50,40 @@
             tools:layout_editor_absoluteX="160dp"
             tools:layout_editor_absoluteY="86dp" />
 
+        <EditText
+            android:id="@+id/Spiral_Cid_input"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="250px"
+            android:hint="Spiral Client ID"
+            android:maxLength="5"
+            android:inputType="number" />
+<!--
+        <EditText
+            android:id="@+id/spiralApi_key_input"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="250px"
+            android:layout_centerInParent="true"
+            android:hint="Spiral Api Key"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/Sftp_Oct_dir_input"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:hint="Sftp Oct Directory"
+            android:inputType="text" />
+-->
+        <Button
+            android:id="@+id/update_prop_Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Update"
+            tools:layout_editor_absoluteX="160dp"
+            tools:layout_editor_absoluteY="86dp" />
+
     </LinearLayout>
 </RelativeLayout>
