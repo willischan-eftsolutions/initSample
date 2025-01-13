@@ -37,10 +37,11 @@ public class mainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setRequestedOrientation (ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(R.layout.activity_main);
-
-        Button initInternalA2A = (Button) findViewById(R.id.initInternalA2AButton);
-        Button init = (Button) findViewById(R.id.initButton);
-        Button sale = (Button) findViewById(R.id.saleButton);
+        Button initPos = (Button) findViewById(R.id.initPOSButton);
+        Button initKiosk = (Button) findViewById(R.id.initKioskButton);
+        Button saleTc = (Button) findViewById(R.id.saleTcButton);
+        Button saleEn = (Button) findViewById(R.id.saleEnButton);
+        Button saleSys = (Button) findViewById(R.id.saleSysButton);
         Button settle = (Button) findViewById(R.id.settleButton);
         Button enquiry = (Button) findViewById(R.id.enquiryButton);
         Button propUpdate = (Button) findViewById(R.id.update_prop_Button);
@@ -94,7 +95,24 @@ public class mainActivity extends AppCompatActivity {
             }
         };
 
-        IOnTerminalInitCompleteListener initInternalA2ACompleteListener = new IOnTerminalInitCompleteListener() {
+        IOnTransCompleteListener initCompleteListener = new IOnTransCompleteListener() {
+            @Override
+            public void onComplete(String s) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "Init Complete Listener:" + s);
+                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
+                        else
+                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        };
+
+        /*
+        IOnTransCompleteListener initInternalCompleteListener = new IOnTransCompleteListener() {
             @Override
             public void onComplete(String s) {
                 runOnUiThread(new Runnable() {
@@ -126,8 +144,9 @@ public class mainActivity extends AppCompatActivity {
             }
         };
 
+
 // internal app2app init
-        initInternalA2A.setOnClickListener(new View.OnClickListener() {
+        initInternal.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 //                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
@@ -145,8 +164,10 @@ public class mainActivity extends AppCompatActivity {
                 InternalAppToAppClientHelper.getInstance().initProfile(view.getContext(), packRequestMessage(msg),initInternalA2ACompleteListener);
             }
         });
+*/
 
-        init.setOnClickListener(new View.OnClickListener() {
+// normal init
+        initPos.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
 //                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
@@ -165,9 +186,67 @@ public class mainActivity extends AppCompatActivity {
             }
         });
 
+        initKiosk.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
+
+                JSONObject msg = new JSONObject();
+                try {
+                    String timestamp = String.valueOf(System.currentTimeMillis());
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","INIT");
+                    msg.put("TOTIME", 120);
+                    msg.put("KIOSKMODE","Y");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(),packRequestMessage(msg),initCompleteListener);
+            }
+        });
 
 
-        sale.setOnClickListener(new View.OnClickListener() {
+        saleTc.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+                    String timestamp = String.valueOf(System.currentTimeMillis());
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","SALE");
+                    msg.put("ECRREF", timestamp.substring(timestamp.length()-5));
+                    msg.put("AMT","0.1");
+                    msg.put("LANG","TC");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), saleCompleteListener);
+            }
+        });
+
+        saleEn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+                    String timestamp = String.valueOf(System.currentTimeMillis());
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","SALE");
+                    msg.put("ECRREF", timestamp.substring(timestamp.length()-5));
+                    msg.put("AMT","0.1");
+                    msg.put("LANG","EN");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), saleCompleteListener);
+            }
+        });
+
+        saleSys.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 EditText text = (EditText)findViewById(R.id.amount_input);

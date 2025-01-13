@@ -19,21 +19,53 @@
             android:inputType="number|numberDecimal" />
 
         <Button
-        android:id="@+id/saleButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Sale"
-        tools:layout_editor_absoluteX="161dp"
-        tools:layout_editor_absoluteY="153dp" />
+            android:id="@+id/saleTcButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="銷售"
+            tools:layout_editor_absoluteX="161dp"
+            tools:layout_editor_absoluteY="153dp" />
 
         <Button
-        android:id="@+id/initButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        android:text="Init"
-        tools:layout_editor_absoluteX="160dp"
-        tools:layout_editor_absoluteY="86dp" />
+            android:id="@+id/saleEnButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sale (En)"
+            tools:layout_editor_absoluteX="161dp"
+            tools:layout_editor_absoluteY="153dp" />
+
+        <Button
+            android:id="@+id/saleSysButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sale (Sys)"
+            tools:layout_editor_absoluteX="161dp"
+            tools:layout_editor_absoluteY="153dp" />
+
+        <Button
+            android:id="@+id/initPOSButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Init (POS)"
+            tools:layout_editor_absoluteX="160dp"
+            tools:layout_editor_absoluteY="86dp" />
+
+        <Button
+            android:id="@+id/initKioskButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Init (Kiosk)"
+            tools:layout_editor_absoluteX="160dp"
+            tools:layout_editor_absoluteY="86dp" />
+
+        <Button
+            android:id="@+id/initButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:text="Init"
+            tools:layout_editor_absoluteX="160dp"
+            tools:layout_editor_absoluteY="86dp" />
 
         <Button
             android:id="@+id/initInternalA2AButton"
