@@ -53,10 +53,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Sale Complete Listener:" + s);
-                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-                            Toast.makeText(getApplicationContext(),"Sale Completed",Toast.LENGTH_LONG).show();
-                        else
-                            Toast.makeText(getApplicationContext(),"Sale Failed",Toast.LENGTH_LONG).show();
+//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+//                            Toast.makeText(getApplicationContext(),"Sale Completed",Toast.LENGTH_LONG).show();
+//                        else
+//                            Toast.makeText(getApplicationContext(),"Sale Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -69,10 +69,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Settlement Complete Listener:" + s);
-                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-                            Toast.makeText(getApplicationContext(),"Settlement Completed",Toast.LENGTH_LONG).show();
-                        else
-                            Toast.makeText(getApplicationContext(),"Settlement Failed",Toast.LENGTH_LONG).show();
+//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+//                            Toast.makeText(getApplicationContext(),"Settlement Completed",Toast.LENGTH_LONG).show();
+//                        else
+//                            Toast.makeText(getApplicationContext(),"Settlement Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -85,10 +85,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Enquiry Complete Listener:" + s);
-                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-                            Toast.makeText(getApplicationContext(),"Enquiry Completed",Toast.LENGTH_LONG).show();
-                        else
-                            Toast.makeText(getApplicationContext(),"Enquiry Failed",Toast.LENGTH_LONG).show();
+//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+//                            Toast.makeText(getApplicationContext(),"Enquiry Completed",Toast.LENGTH_LONG).show();
+//                        else
+//                            Toast.makeText(getApplicationContext(),"Enquiry Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -101,10 +101,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Init Complete Listener:" + s);
-                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
-                        else
-                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
+//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+//                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
+//                        else
+//                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -117,10 +117,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Init Complete Listener:" + s);
-                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
-                        else
-                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
+//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+//                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
+//                        else
+//                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -130,7 +130,7 @@ public class mainActivity extends AppCompatActivity {
         initInternalA2A.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
+//                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
 
                 JSONObject msg = new JSONObject();
                 try {
@@ -149,7 +149,7 @@ public class mainActivity extends AppCompatActivity {
         init.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
+//                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
 
                 JSONObject msg = new JSONObject();
                 try {
@@ -170,13 +170,16 @@ public class mainActivity extends AppCompatActivity {
         sale.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                EditText text = (EditText)findViewById(R.id.amount_input);
+                String inputAmt = text.getText().toString();
+
                 JSONObject msg = new JSONObject();
                 try {
                     String timestamp = String.valueOf(System.currentTimeMillis());
                     msg.put("TYPE","OCTOPUS");
                     msg.put("CMD","SALE");
                     msg.put("ECRREF", timestamp.substring(timestamp.length()-5));
-                    msg.put("AMT","0.1");
+                    msg.put("AMT", inputAmt);
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }

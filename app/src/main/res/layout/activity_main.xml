@@ -10,6 +10,14 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <EditText
+            android:id="@+id/amount_input"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:hint="Amount"
+            android:inputType="number|numberDecimal" />
+
         <Button
         android:id="@+id/saleButton"
         android:layout_width="wrap_content"
@@ -22,6 +30,7 @@
         android:id="@+id/initButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         android:text="Init"
         tools:layout_editor_absoluteX="160dp"
         tools:layout_editor_absoluteY="86dp" />
