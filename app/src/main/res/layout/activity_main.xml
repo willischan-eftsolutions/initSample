@@ -22,7 +22,7 @@
             android:id="@+id/saleTcButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="銷售"
+            android:text="Sale (TC)"
             tools:layout_editor_absoluteX="161dp"
             tools:layout_editor_absoluteY="153dp" />
 
@@ -62,8 +62,8 @@
             android:id="@+id/initButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:visibility="gone"
             android:text="Init"
+            android:visibility="gone"
             tools:layout_editor_absoluteX="160dp"
             tools:layout_editor_absoluteY="86dp" />
 
@@ -72,6 +72,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Init (Internal A2A)"
+            android:visibility="gone"
             tools:layout_editor_absoluteX="160dp"
             tools:layout_editor_absoluteY="86dp" />
 

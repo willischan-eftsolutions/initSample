@@ -47,6 +47,14 @@ public class mainActivity extends AppCompatActivity {
         Button propUpdate = (Button) findViewById(R.id.update_prop_Button);
         String path = Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "CAPA" + File.separator + "eftsolutions.properties" ;
 
+        Properties props = new Properties();
+        try (FileInputStream in = new FileInputStream(path)) {
+            props.load(in);
+        } catch (Exception e) {
+            Log.e(TAG, "Exception: " + e);
+        }
+        setTitle("Init Sample (Client ID: " + props.getProperty("SpiralClientid") + ")");
+
         IOnTransCompleteListener saleCompleteListener = new IOnTransCompleteListener() {
             @Override
             public void onComplete(String s) {
@@ -102,10 +110,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Init Complete Listener:" + s);
-                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
-                        else
-                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
+//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+//                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
+//                        else
+//                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -209,13 +217,16 @@ public class mainActivity extends AppCompatActivity {
         saleTc.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                EditText text = (EditText)findViewById(R.id.amount_input);
+                String inputAmt = text.getText().toString();
+
                 JSONObject msg = new JSONObject();
                 try {
                     String timestamp = String.valueOf(System.currentTimeMillis());
                     msg.put("TYPE","OCTOPUS");
                     msg.put("CMD","SALE");
                     msg.put("ECRREF", timestamp.substring(timestamp.length()-5));
-                    msg.put("AMT","0.1");
+                    msg.put("AMT",inputAmt);
                     msg.put("LANG","TC");
                 } catch (JSONException e) {
                     e.printStackTrace();
@@ -229,13 +240,16 @@ public class mainActivity extends AppCompatActivity {
         saleEn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                EditText text = (EditText)findViewById(R.id.amount_input);
+                String inputAmt = text.getText().toString();
+
                 JSONObject msg = new JSONObject();
                 try {
                     String timestamp = String.valueOf(System.currentTimeMillis());
                     msg.put("TYPE","OCTOPUS");
                     msg.put("CMD","SALE");
                     msg.put("ECRREF", timestamp.substring(timestamp.length()-5));
-                    msg.put("AMT","0.1");
+                    msg.put("AMT",inputAmt);
                     msg.put("LANG","EN");
                 } catch (JSONException e) {
                     e.printStackTrace();
@@ -323,14 +337,6 @@ public class mainActivity extends AppCompatActivity {
                 }
             }
         });
-
-        Properties props = new Properties();
-        try (FileInputStream in = new FileInputStream(path)) {
-            props.load(in);
-        } catch (Exception e) {
-            Log.e(TAG, "Exception: " + e);
-        }
-        setTitle("Init Sample (Client ID: " + props.getProperty("SpiralClientid") + ")");
     }
 
     public void checkPermission(String permission, int requestCode)
