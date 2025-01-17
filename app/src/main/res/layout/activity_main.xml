@@ -10,18 +10,47 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/initPOSButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight='0.5'
+                android:text="Init (POS)"
+                tools:layout_editor_absoluteX="160dp"
+                tools:layout_editor_absoluteY="86dp" />
+
+            <Button
+                android:id="@+id/initKioskButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight='0.5'
+                android:text="Init (Kiosk)"
+                tools:layout_editor_absoluteX="160dp"
+                tools:layout_editor_absoluteY="86dp" />
+        </LinearLayout>
+
         <EditText
             android:id="@+id/amount_input"
-            android:layout_width="200dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:hint="Amount"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:hint="Amount (Defauld $0.1)"
             android:inputType="number|numberDecimal" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
         <Button
             android:id="@+id/saleTcButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_weight='0.3'
             android:text="Sale (TC)"
             tools:layout_editor_absoluteX="161dp"
             tools:layout_editor_absoluteY="153dp" />
@@ -30,6 +59,7 @@
             android:id="@+id/saleEnButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_weight='0.3'
             android:text="Sale (En)"
             tools:layout_editor_absoluteX="161dp"
             tools:layout_editor_absoluteY="153dp" />
@@ -38,25 +68,11 @@
             android:id="@+id/saleSysButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_weight='0.3'
             android:text="Sale (Sys)"
             tools:layout_editor_absoluteX="161dp"
             tools:layout_editor_absoluteY="153dp" />
-
-        <Button
-            android:id="@+id/initPOSButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Init (POS)"
-            tools:layout_editor_absoluteX="160dp"
-            tools:layout_editor_absoluteY="86dp" />
-
-        <Button
-            android:id="@+id/initKioskButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Init (Kiosk)"
-            tools:layout_editor_absoluteX="160dp"
-            tools:layout_editor_absoluteY="86dp" />
+    </LinearLayout>>
 
         <Button
             android:id="@+id/initButton"
@@ -78,7 +94,7 @@
 
         <Button
             android:id="@+id/settleButton"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Settle"
             tools:layout_editor_absoluteX="160dp"
@@ -86,21 +102,110 @@
 
         <Button
             android:id="@+id/enquiryButton"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Enquiry"
             tools:layout_editor_absoluteX="160dp"
             tools:layout_editor_absoluteY="86dp" />
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="SSID:"
+                android:textSize="20dp"
+                android:layout_weight='0.2'
+                android:textAlignment="textStart" />
+            <EditText
+                android:id="@+id/input_ssid"
+                android:layout_width="0dp"
+                android:textSize="20dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.8"
+                android:text="EFTGroup_Guest"
+                android:inputType="text"/>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="SSID PIN:"
+                android:textSize="20dp"
+                android:layout_weight='0.2'
+                android:textAlignment="textStart" />
+            <EditText
+                android:id="@+id/input_ssid_pin"
+                android:layout_width="0dp"
+                android:textSize="20dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.8"
+                android:text="EFTGroup@14811"
+                android:inputType="text"/>
+        </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/wifi_on_button"
+            android:layout_weight='0.5'
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:text="Wifi On"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="36dp"
+            tools:layout_editor_absoluteY="123dp" />
+
+        <Button
+            android:id="@+id/wifi_off_button"
+            android:layout_weight='0.5'
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:text="Wifi Off"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="0dp"
+            tools:layout_editor_absoluteY="240dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Update Prop.:"
+            android:textSize="20dp"
+            android:layout_weight='0.5'
+            android:textAlignment="textStart" />
         <EditText
             android:id="@+id/Spiral_Cid_input"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:layout_marginTop="250px"
             android:hint="Spiral Client ID"
+            android:layout_weight='0.4'
             android:maxLength="5"
             android:inputType="number" />
+
+        <Button
+            android:id="@+id/update_prop_Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Update"
+            android:layout_weight='0.3'
+            tools:layout_editor_absoluteX="160dp"
+            tools:layout_editor_absoluteY="86dp" />
+
+    </LinearLayout>
 <!--
         <EditText
             android:id="@+id/spiralApi_key_input"
@@ -119,13 +224,6 @@
             android:hint="Sftp Oct Directory"
             android:inputType="text" />
 -->
-        <Button
-            android:id="@+id/update_prop_Button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Update"
-            tools:layout_editor_absoluteX="160dp"
-            tools:layout_editor_absoluteY="86dp" />
 
     </LinearLayout>
 </RelativeLayout>

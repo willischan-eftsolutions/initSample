@@ -45,6 +45,10 @@ public class mainActivity extends AppCompatActivity {
         Button settle = (Button) findViewById(R.id.settleButton);
         Button enquiry = (Button) findViewById(R.id.enquiryButton);
         Button propUpdate = (Button) findViewById(R.id.update_prop_Button);
+        Button wifiOn = (Button) findViewById(R.id.wifi_on_button);
+        Button wifiOff = (Button) findViewById(R.id.wifi_off_button);
+        EditText oct_ssid = (EditText)findViewById(R.id.input_ssid);
+        EditText oct_ssid_pin = (EditText)findViewById(R.id.input_ssid_pin);
         String path = Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "CAPA" + File.separator + "eftsolutions.properties" ;
 
         Properties props = new Properties();
@@ -54,6 +58,22 @@ public class mainActivity extends AppCompatActivity {
             Log.e(TAG, "Exception: " + e);
         }
         setTitle("Init Sample (Client ID: " + props.getProperty("SpiralClientid") + ")");
+
+        IOnTransCompleteListener wifiControlCompleteListener = new IOnTransCompleteListener() {
+            @Override
+            public void onComplete(String s) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "Sale Complete Listener:" + s);
+//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+//                            Toast.makeText(getApplicationContext(),"Sale Completed",Toast.LENGTH_LONG).show();
+//                        else
+//                            Toast.makeText(getApplicationContext(),"Sale Failed",Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        };
 
         IOnTransCompleteListener saleCompleteListener = new IOnTransCompleteListener() {
             @Override
@@ -218,7 +238,9 @@ public class mainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 EditText text = (EditText)findViewById(R.id.amount_input);
-                String inputAmt = text.getText().toString();
+                String inputAmt = "0.1";
+                if(!text.getText().toString().isEmpty())
+                    inputAmt = text.getText().toString();
 
                 JSONObject msg = new JSONObject();
                 try {
@@ -241,7 +263,9 @@ public class mainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 EditText text = (EditText)findViewById(R.id.amount_input);
-                String inputAmt = text.getText().toString();
+                String inputAmt = "0.1";
+                if(!text.getText().toString().isEmpty())
+                    inputAmt = text.getText().toString();
 
                 JSONObject msg = new JSONObject();
                 try {
@@ -264,7 +288,9 @@ public class mainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 EditText text = (EditText)findViewById(R.id.amount_input);
-                String inputAmt = text.getText().toString();
+                String inputAmt = "0.1";
+                if(!text.getText().toString().isEmpty())
+                    inputAmt = text.getText().toString();
 
                 JSONObject msg = new JSONObject();
                 try {
@@ -317,6 +343,43 @@ public class mainActivity extends AppCompatActivity {
                 AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), enquiryCompleteListener);
             }
         });
+
+        // ++ For V3 WIFI control
+        wifiOn.setOnClickListener(new View.OnClickListener() {
+            //            {"command":"config.set","wifi":"on","ssid":"EFTGroup_Guest","ssidPin":"EFTGroup@14811"}
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+//                    msg.put("command","config.set");
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","config.set");
+                    msg.put("wifi","on");
+                    msg.put("ssid", oct_ssid.getText());
+                    msg.put("ssidPin",oct_ssid_pin.getText());
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), wifiControlCompleteListener);
+            }
+        });
+
+        wifiOff.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+//                    msg.put("command","config.set");
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","config.set");
+                    msg.put("wifi","off");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), wifiControlCompleteListener);
+            }
+        });
+        // -- For V3 WIFI control
 
         propUpdate.setOnClickListener(new View.OnClickListener() {
             @Override
