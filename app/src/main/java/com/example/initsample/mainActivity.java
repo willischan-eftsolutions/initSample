@@ -13,6 +13,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.eftsolutions.apptoappclient.IOnTransCompleteListener;
@@ -50,6 +51,10 @@ public class mainActivity extends AppCompatActivity {
         EditText oct_ssid = (EditText)findViewById(R.id.input_ssid);
         EditText oct_ssid_pin = (EditText)findViewById(R.id.input_ssid_pin);
         String path = Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + "CAPA" + File.separator + "eftsolutions.properties" ;
+        Button updateDevice = (Button) findViewById(R.id.updateDeviceButton);
+        Button getConfig = (Button) findViewById(R.id.getConfigButton);
+        Button schemeEnquiry = (Button) findViewById(R.id.schemeEnquiryButton);
+        Button reprintButton = (Button) findViewById(R.id.reprintButton);
 
         Properties props = new Properties();
         try (FileInputStream in = new FileInputStream(path)) {
@@ -66,10 +71,42 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Sale Complete Listener:" + s);
-//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-//                            Toast.makeText(getApplicationContext(),"Sale Completed",Toast.LENGTH_LONG).show();
-//                        else
-//                            Toast.makeText(getApplicationContext(),"Sale Failed",Toast.LENGTH_LONG).show();
+                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+                            Toast.makeText(getApplicationContext(),"Sale Completed",Toast.LENGTH_LONG).show();
+                        else
+                            Toast.makeText(getApplicationContext(),"Sale Failed",Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        };
+
+        IOnTransCompleteListener completeListener = new IOnTransCompleteListener() {
+            @Override
+            public void onComplete(String s) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "Update Device Complete Listener:" + s);
+                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+                            Toast.makeText(getApplicationContext(),"Completed",Toast.LENGTH_LONG).show();
+                        else
+                            Toast.makeText(getApplicationContext(),"Failed",Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        };
+
+        IOnTransCompleteListener schemeEnquiryCompleteListener = new IOnTransCompleteListener() {
+            @Override
+            public void onComplete(String s) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Log.e("MAIN", "scheme Enquiry CompleteListener Complete Listener:" + s);
+                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+                            Toast.makeText(getApplicationContext(),"Completed",Toast.LENGTH_LONG).show();
+                        else
+                            Toast.makeText(getApplicationContext(),"Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -82,10 +119,19 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Sale Complete Listener:" + s);
-//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-//                            Toast.makeText(getApplicationContext(),"Sale Completed",Toast.LENGTH_LONG).show();
-//                        else
-//                            Toast.makeText(getApplicationContext(),"Sale Failed",Toast.LENGTH_LONG).show();
+                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\"")) {
+                            Toast.makeText(getApplicationContext(), "Sale Completed", Toast.LENGTH_LONG).show();
+                            try {
+                                JSONObject jsonObject = new JSONObject(s.substring(32));
+                                String lastEcrRef = jsonObject.get("ECRREF").toString();
+                                TextView textView = (TextView) findViewById(R.id.reprint_input);
+                                textView.setText(lastEcrRef);
+                            } catch (JSONException e) {
+
+                            }
+                        }
+                        else
+                            Toast.makeText(getApplicationContext(),"Sale Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -98,10 +144,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Settlement Complete Listener:" + s);
-//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-//                            Toast.makeText(getApplicationContext(),"Settlement Completed",Toast.LENGTH_LONG).show();
-//                        else
-//                            Toast.makeText(getApplicationContext(),"Settlement Failed",Toast.LENGTH_LONG).show();
+                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+                            Toast.makeText(getApplicationContext(),"Settlement Completed",Toast.LENGTH_LONG).show();
+                        else
+                            Toast.makeText(getApplicationContext(),"Settlement Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -114,10 +160,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Enquiry Complete Listener:" + s);
-//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-//                            Toast.makeText(getApplicationContext(),"Enquiry Completed",Toast.LENGTH_LONG).show();
-//                        else
-//                            Toast.makeText(getApplicationContext(),"Enquiry Failed",Toast.LENGTH_LONG).show();
+                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+                            Toast.makeText(getApplicationContext(),"Enquiry Completed",Toast.LENGTH_LONG).show();
+                        else
+                            Toast.makeText(getApplicationContext(),"Enquiry Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -130,10 +176,10 @@ public class mainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         Log.e("MAIN", "Init Complete Listener:" + s);
-//                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
-//                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
-//                        else
-//                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
+                        if (s.toUpperCase().contains("\"STATUS\":\"APPROVED\""))
+                            Toast.makeText(getApplicationContext(),"Init Completed",Toast.LENGTH_LONG).show();
+                        else
+                            Toast.makeText(getApplicationContext(),"Init Failed",Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -198,7 +244,7 @@ public class mainActivity extends AppCompatActivity {
         initPos.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-//                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
+                Toast.makeText(getApplicationContext(),"Init Started",Toast.LENGTH_LONG).show();
 
                 JSONObject msg = new JSONObject();
                 try {
@@ -398,6 +444,67 @@ public class mainActivity extends AppCompatActivity {
                 } else {
                     Toast.makeText(getApplicationContext(), "Text Field Empty", Toast.LENGTH_LONG).show();
                 }
+            }
+        });
+
+        updateDevice.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","system.upgrade");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), completeListener);
+            }
+        });
+
+        getConfig.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","config.get");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), completeListener);
+            }
+        });
+
+        schemeEnquiry.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                JSONObject msg = new JSONObject();
+                try {
+                    msg.put("TYPE","OCTOPUS");
+                    msg.put("CMD","SCHEME.ENQUIRY");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), schemeEnquiryCompleteListener);
+            }
+        });
+
+        reprintButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                EditText text = (EditText)findViewById(R.id.reprint_input);
+                JSONObject msg = new JSONObject();
+                try {
+                    msg.put("TYPE","PRINT");
+                    msg.put("CMD","PRINTING");
+                    msg.put("CONTENT","/sdcard/CAPA/EReceipt/OCTOPUS/" + text.getText() + ".jpg");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), completeListener);
             }
         });
     }

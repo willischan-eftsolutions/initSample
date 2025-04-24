@@ -174,38 +174,106 @@
             tools:layout_editor_absoluteY="240dp" />
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="61dp"
+            android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Update Prop.:"
-            android:textSize="20dp"
-            android:layout_weight='0.5'
-            android:textAlignment="textStart" />
-        <EditText
-            android:id="@+id/Spiral_Cid_input"
-            android:layout_width="300dp"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:hint="Spiral Client ID"
-            android:layout_weight='0.4'
-            android:maxLength="5"
-            android:inputType="number" />
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight='0.5'
+                android:text="Update Prop.:"
+                android:textAlignment="textStart"
+                android:textSize="20dp" />
+
+            <EditText
+                android:id="@+id/Spiral_Cid_input"
+                android:layout_width="300dp"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_weight='0.4'
+                android:hint="Spiral Client ID"
+                android:inputType="number"
+                android:maxLength="5" />
+
+            <Button
+                android:id="@+id/update_prop_Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight='0.3'
+                android:text="Update"
+                tools:layout_editor_absoluteX="160dp"
+                tools:layout_editor_absoluteY="86dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/updateDeviceButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight='0.5'
+                android:text="update V3 device version"
+                tools:layout_editor_absoluteX="160dp"
+                tools:layout_editor_absoluteY="86dp" />
+
+            <Button
+                android:id="@+id/getConfigButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight='0.5'
+                android:text="Get config"
+                tools:layout_editor_absoluteX="160dp"
+                tools:layout_editor_absoluteY="86dp" />
+
+        </LinearLayout>
 
         <Button
-            android:id="@+id/update_prop_Button"
-            android:layout_width="wrap_content"
+            android:id="@+id/schemeEnquiryButton"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Update"
-            android:layout_weight='0.3'
+            android:text="SCHEME ENQUIRY"
             tools:layout_editor_absoluteX="160dp"
             tools:layout_editor_absoluteY="86dp" />
 
-    </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="61dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/reprint_input"
+                android:layout_width="300dp"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_weight='0.4'
+                android:hint="ECR Ref No."
+                android:inputType="number"
+                android:maxLength="5" />
+
+            <Button
+                android:id="@+id/reprintButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight='0.3'
+                android:text="Print"
+                tools:layout_editor_absoluteX="160dp"
+                tools:layout_editor_absoluteY="86dp" />
+
+        </LinearLayout>
+
+<!--        <Button-->
+<!--            android:id="@+id/reprintButton"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Print last txn"-->
+<!--            tools:layout_editor_absoluteX="160dp"-->
+<!--            tools:layout_editor_absoluteY="86dp" />-->
 <!--
         <EditText
             android:id="@+id/spiralApi_key_input"
