@@ -12,6 +12,7 @@ import android.os.Environment;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -55,6 +56,8 @@ public class mainActivity extends AppCompatActivity {
         Button getConfig = (Button) findViewById(R.id.getConfigButton);
         Button schemeEnquiry = (Button) findViewById(R.id.schemeEnquiryButton);
         Button reprintButton = (Button) findViewById(R.id.reprintButton);
+        CheckBox displayIMG = (CheckBox) findViewById(R.id.checkbox_displayIMG);
+//        Button displayImg = (Button) findViewById(R.id.displayImg);
 
         Properties props = new Properties();
         try (FileInputStream in = new FileInputStream(path)) {
@@ -296,6 +299,12 @@ public class mainActivity extends AppCompatActivity {
                     msg.put("ECRREF", timestamp.substring(timestamp.length()-5));
                     msg.put("AMT",inputAmt);
                     msg.put("LANG","TC");
+
+                    if(displayIMG.isChecked()) {
+                        EditText resId_input = (EditText)findViewById(R.id.resId_input);
+                        msg.put("isDisplayImg", true);
+                        msg.put("resId", resId_input.getText());
+                    }
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
@@ -321,6 +330,12 @@ public class mainActivity extends AppCompatActivity {
                     msg.put("ECRREF", timestamp.substring(timestamp.length()-5));
                     msg.put("AMT",inputAmt);
                     msg.put("LANG","EN");
+
+                    if(displayIMG.isChecked()) {
+                        EditText resId_input = (EditText)findViewById(R.id.resId_input);
+                        msg.put("isDisplayImg", true);
+                        msg.put("resId", resId_input.getText());
+                    }
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
@@ -345,6 +360,12 @@ public class mainActivity extends AppCompatActivity {
                     msg.put("CMD","SALE");
                     msg.put("ECRREF", timestamp.substring(timestamp.length()-5));
                     msg.put("AMT", inputAmt);
+
+                    if(displayIMG.isChecked()) {
+                        EditText resId_input = (EditText)findViewById(R.id.resId_input);
+                        msg.put("isDisplayImg", true);
+                        msg.put("resId", resId_input.getText());
+                    }
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
@@ -507,6 +528,22 @@ public class mainActivity extends AppCompatActivity {
                 AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), completeListener);
             }
         });
+
+//        displayImg.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                EditText text = (EditText)findViewById(R.id.resId_input);
+//                JSONObject msg = new JSONObject();
+//                try {
+//                    msg.put("TYPE","OCTOPUS");
+//                    msg.put("CMD","display.img");
+//                    msg.put("resId",text.getText());
+//                } catch (JSONException e) {
+//                    e.printStackTrace();
+//                }
+//                AppToAppClientHelper.getInstance().doTrans(view.getContext(), packRequestMessage(msg), completeListener);
+//            }
+//        });
     }
 
     public void checkPermission(String permission, int requestCode)
